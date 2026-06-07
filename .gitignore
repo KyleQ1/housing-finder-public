@@ -1,0 +1,16 @@
+.env
+config.local.toml
+.secrets/
+.venv/
+__pycache__/
+sources/__pycache__/
+sources/private*.py
+sources/local*.py
+sources/private/
+sources/local/
+*.pyc
+.DS_Store
+store.sqlite
+finder.log
+posts/
+reports/

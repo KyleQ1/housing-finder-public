@@ -1,0 +1,10 @@
+[Unit]
+Description=Housing Finder daily Slack digest
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/housing-finder
+EnvironmentFile=-%h/housing-finder/.env
+ExecStart=%h/housing-finder/.venv/bin/python %h/housing-finder/finder.py --digest

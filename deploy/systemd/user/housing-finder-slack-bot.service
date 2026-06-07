@@ -1,0 +1,15 @@
+[Unit]
+Description=Housing Finder Slack Socket Mode bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/housing-finder
+EnvironmentFile=%h/housing-finder/.env
+ExecStart=%h/housing-finder/.venv/bin/python %h/housing-finder/slack_bot.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

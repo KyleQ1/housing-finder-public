@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Housing Finder daily digest
+
+[Timer]
+OnCalendar=*-*-* 12:00:00 America/Los_Angeles
+Persistent=true
+RandomizedDelaySec=0
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,133 @@
+# housing-finder config.
+#
+# This file is safe to commit as an example. Put private URLs, exact locations,
+# personal exclusions, or credentials in ignored `config.local.toml` and `.env`.
+
+[notify]
+# Prefer SLACK_WEBHOOK_URL in .env. Until a webhook is set, alerts print to logs.
+slack_webhook = ""
+max_per_run = 25
+digest_max_items = 15
+
+[notify.email]
+# Prefer EMAIL_RECIPIENTS, SMTP_USERNAME, and SMTP_PASSWORD in .env.
+recipients = []
+from_addr = ""
+smtp_host = "smtp.gmail.com"
+smtp_port = 587
+smtp_username = ""
+smtp_password = ""
+use_tls = true
+daily_max_items_per_group = 15
+daily_recent_days = 14
+weekly_max_items = 25
+monthly_max_items = 40
+
+[room_post]
+default_bedrooms = 2
+private_room_premium_low = 0.53
+private_room_premium_high = 0.57
+shared_room_people = 2
+shared_room_each_high = 0.36
+
+[search]
+# Options: "roommates", "studio", "1br", "2br", "3br", "4br", "5br", "6br_plus".
+housing_groups = ["studio", "1br", "2br"]
+housing_types = []
+bedrooms = [1, 2]
+max_bedrooms = 8
+
+# Budget defaults are intentionally examples. Adjust for your market.
+default_per_bedroom_cap = 2000
+stretch_per_bedroom_cap = 2300
+
+[search.price_caps]
+"0" = 2000
+"1" = 2000
+"2" = 4000
+"3" = 6000
+"4" = 8000
+"5" = 10000
+"6" = 12000
+
+[search.region]
+# Empty list accepts every location. Add lowercase city/neighborhood keywords
+# here or define picker-specific keywords below.
+keywords = []
+
+[search.picker_locations.primary]
+label = "Primary area"
+keywords = []
+
+[search.picker_locations.nearby]
+label = "Nearby area"
+keywords = []
+
+[search.proximity.keyword_weights]
+# Optional ranking nudges. Example:
+# "downtown" = 5
+# "near campus" = 4
+
+[search.roommates]
+occupancy = ["single"]
+
+[search.roommates.keyword_weights]
+"house" = 6
+"home" = 5
+"townhouse" = 4
+"private room" = 4
+"single room" = 3
+"master bedroom" = 2
+
+[search.lease]
+# Choose from: "year", "month_to_month", "summer", "short_term", "unknown".
+accepted_terms = []
+include_unknown = true
+
+[search.exclusions]
+url_contains = []
+
+[sources.craigslist]
+enabled = false
+module = "sources.craigslist"
+interval_hours = 24
+# Example format: "https://<your-market>.craigslist.org/search"
+base_url = ""
+sections = ["apa", "roo"]
+
+[sources.zillow]
+enabled = false
+module = "sources.zillow"
+interval_hours = 24
+max_pages = 2
+# Example format: ["https://www.zillow.com/<city-state>/rentals/"]
+region_urls = []
+
+[sources.leasing]
+enabled = false
+module = "sources.leasing"
+interval_hours = 24
+# Example:
+# pages = [
+#   { id = "property_manager", url = "https://example.com/vacancies", default_location = "Example City" },
+# ]
+pages = []
+
+[sources.gated_portal]
+enabled = false
+module = "sources.gated_portal"
+interval_hours = 24
+login_url = ""
+search_url = ""
+session_name = "portal"
+card_selector = "article, .listing, .listing-card, [data-listing-id]"
+default_location = ""
+housing_type = "apartment"
+wait_ms = 5000
+
+# Add custom sources without editing finder.py:
+#
+# [sources.my_site]
+# enabled = true
+# module = "sources.my_site"
+# interval_hours = 24

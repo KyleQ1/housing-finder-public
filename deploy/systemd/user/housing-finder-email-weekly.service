@@ -1,0 +1,10 @@
+[Unit]
+Description=Housing Finder weekly best-of email
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/housing-finder
+EnvironmentFile=-%h/housing-finder/.env
+ExecStart=%h/housing-finder/.venv/bin/python %h/housing-finder/finder.py --email-weekly

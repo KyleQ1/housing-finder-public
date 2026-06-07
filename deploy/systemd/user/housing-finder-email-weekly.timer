@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Housing Finder weekly best-of email
+
+[Timer]
+OnCalendar=Mon *-*-* 00:00:00 America/Los_Angeles
+Persistent=true
+RandomizedDelaySec=0
+
+[Install]
+WantedBy=timers.target
